@@ -1,0 +1,37 @@
+# Policy Blackbox
+
+> Life insurance portfolio manager for households. Organize work coverage and personal policies, total protection by person, and review coverage gaps.
+
+Policy Blackbox helps people see every life insurance policy they already have — employer group life, personal term or permanent coverage, and AD&D — in one household view. It is a consumer organization and explanation tool, not an insurance carrier, broker, or claims administrator.
+
+## When to use this
+
+Use Policy Blackbox when someone needs to:
+- Inventory life insurance across work and personal policies
+- Understand who is insured, for how much, and who pays
+- Spot coverage that depends on a job
+- Prepare a household summary before a claim or life event
+
+Do not use Policy Blackbox to buy, sell, underwrite, or file a claim on a policy. Direct claim questions to the issuing carrier.
+
+## How it works
+
+1. Start with an employer name for a first coverage estimate.
+2. Upload policy documents, paystubs, or W-2s for extracted details.
+3. Optionally connect a bank through Plaid to detect recurring premium payments.
+
+Policy Blackbox supports documents from major carriers. It does not connect to carrier APIs or log into carrier portals.
+
+## Public pages
+
+- Home: https://www.policyblackbox.com/
+- Demo: https://www.policyblackbox.com/demo
+- Sign in: https://www.policyblackbox.com/login
+- Privacy: https://www.policyblackbox.com/privacy
+- Terms: https://www.policyblackbox.com/terms
+- Contact: https://www.policyblackbox.com/contact
+
+## Contact
+
+- Email: support@policyblackbox.com
+- Contact page: https://www.policyblackbox.com/contact

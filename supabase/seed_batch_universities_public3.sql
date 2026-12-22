@@ -1,0 +1,226 @@
+-- Hand-verified seed rows for employer_benefit_facts — PUBLIC universities batch 3.
+-- Each fetched from its primary .edu / system / state-plan source in this session (2026-07) — not fabricated.
+-- Full page content saved under supabase/employer_benefit_research/<slug>/source.md
+-- Many public universities are covered by a STATE / SYSTEM group-life plan; the cited
+-- source is that state/system benefits page (e.g. VRS, USG, Texas ERS GBP, CSU, PEBP, PEBB).
+INSERT INTO public.employer_benefit_facts
+  (employer_name, employer_name_norm, sector, carrier_name, formula_type,
+   flat_amount_low, flat_amount_high, salary_multiple, tier_notes, has_add,
+   supplemental_available, supplemental_max_multiple, supplemental_max_flat, supplemental_notes,
+   spouse_life_available, child_life_available,
+   source_url, confidence, verified_by)
+VALUES
+  ('Virginia Tech', 'virginia tech', 'university',
+   'Securian Financial (VRS)', 'salary_multiple',
+   NULL, NULL, 2.0,
+   'VRS Basic Group Life: natural death = annual salary rounded up to next $1,000, doubled (2x). Accidental death = 4x salary (double indemnity). Virginia Tech pays full premium, automatic, no enrollment forms. First $50,000 tax-free; excess is imputed income.',
+   true, true, NULL, NULL, 'Optional Group Life via Securian (supplemental term/whole life).',
+   true, true,
+   'https://www.hr.vt.edu/benefits/life-insurance/employer-provided.html', 'high', 'seed'),
+
+  ('George Mason University', 'george mason university', 'university',
+   'Securian Financial (VRS)', 'salary_multiple',
+   NULL, NULL, 2.0,
+   'VRS Basic Group Life: two times annual salary for natural death, four times annual salary for accidental death. Employer-paid; eligible full/part-time faculty & classified staff at 50%+ appointment. Amounts over $50,000 taxable.',
+   true, true, 8.0, 800000, 'Optional Life via Securian 1x-8x salary; guaranteed issue up to $800,000 within 31 days of hire.',
+   true, true,
+   'https://hr.gmu.edu/benefits/insurance-and-benefits/life-insurance/', 'high', 'seed'),
+
+  ('University of Central Florida', 'university of central florida', 'university',
+   'State of Florida Group Life', 'flat',
+   25000, 25000, NULL,
+   'State of Florida Group Insurance Program Basic Life = $25,000 term life for eligible full-time employees, university-paid (part-time .50 FTE prorated; OPS/temp full premium). Same statewide plan verified explicitly at $25,000 on FSU and USF HR pages. AD&D not part of state Basic Life.',
+   false, true, 7.0, 1000000, 'Optional term life 1-7x salary up to $1,000,000; spouse $15,000/$20,000; child $10,000 (employee-paid).',
+   true, true,
+   'https://hr.ucf.edu/current-employees/benefits/insurance/', 'medium', 'seed'),
+
+  ('Florida State University', 'florida state university', 'university',
+   'MetLife (State of Florida)', 'flat',
+   25000, 25000, NULL,
+   'State of Florida Group Insurance Program Basic Life = $25,000, carrier MetLife. FSU covers the cost for all full-time employees (part-time prorated; OPS full premium); automatic via People First. AD&D not stated on this basic plan.',
+   false, true, 7.0, 1000000, 'Optional term life 1-7x salary up to $1,000,000; spouse $15,000/$20,000; child $10,000 (employee-paid).',
+   true, true,
+   'https://hr.fsu.edu/total-rewards/insurance/life-insurance', 'high', 'seed'),
+
+  ('University of South Florida', 'university of south florida', 'university',
+   'State of Florida Group Life', 'flat',
+   25000, 25000, NULL,
+   'State of Florida Group Insurance Program Basic Life = $25,000 for eligible full-time employees, university provides free (part-time .50 FTE prorated; temporary full premium). AD&D not part of state Basic Life.',
+   false, true, 7.0, 1000000, 'Optional term life 1-7x base up to $1,000,000; spouse $15,000/$20,000; child $10,000 (employee-paid).',
+   true, true,
+   'https://www.usf.edu/hr/benefits/insurance/life-insurance.aspx', 'high', 'seed'),
+
+  ('Georgia State University', 'georgia state university', 'university',
+   'MetLife (USG)', 'flat',
+   25000, 25000, NULL,
+   'University System of Georgia Basic Life = $25,000 with matching $25,000 AD&D, at no cost, carrier MetLife, employer-funded for all benefits-eligible USG employees (includes Georgia State University).',
+   true, true, 8.0, 2500000, 'Supplemental 1x-8x salary up to $2.5M; spouse to $500,000; child $5,000-$15,000; voluntary AD&D to $500,000.',
+   true, true,
+   'https://benefits.usg.edu/money-and-financial-protection/life-insurance', 'high', 'seed'),
+
+  ('Georgia Institute of Technology', 'georgia institute of technology', 'university',
+   'MetLife (USG)', 'flat',
+   25000, 25000, NULL,
+   'University System of Georgia Basic Life = $25,000 with matching $25,000 AD&D, at no cost, carrier MetLife, employer-funded for all benefits-eligible USG employees (includes Georgia Tech).',
+   true, true, 8.0, 2500000, 'Supplemental 1x-8x salary up to $2.5M; spouse to $500,000; child $5,000-$15,000; voluntary AD&D to $500,000.',
+   true, true,
+   'https://benefits.usg.edu/money-and-financial-protection/life-insurance', 'high', 'seed'),
+
+  ('Michigan Technological University', 'michigan technological university', 'university',
+   'The Standard', 'flat',
+   50000, 50000, NULL,
+   'Basic Life & AD&D (employer-paid): $50,000 life + $50,000 AD&D, carrier The Standard, automatic at no cost to eligible employees.',
+   true, true, 4.0, 500000, 'Supplemental (employee-paid): lesser of 4x earnings or $500,000; guaranteed issue up to $300,000; spouse $10,000-$250,000 (GI $50,000); child $10,000; AD&D matches supplemental life.',
+   true, true,
+   'https://www.mtu.edu/hr/current/benefits/life-disability/', 'high', 'seed'),
+
+  ('Wayne State University', 'wayne state university', 'university',
+   'Sun Life Financial', 'salary_multiple',
+   NULL, NULL, 1.0,
+   'Basic group term life (employer-paid) = annual salary (1x), carrier Sun Life Financial. Includes AD&D (accidental death while on the job). Amount over $50,000 is imputed income; age reductions begin at 70.',
+   true, true, 4.0, NULL, 'Optional: basic + 1x/2x/3x/4x salary; spouse $20,000; child $10,000 (employee-paid).',
+   true, true,
+   'https://hr.wayne.edu/tcw/health-welfare/life-insurance', 'high', 'seed'),
+
+  ('University of Cincinnati', 'university of cincinnati', 'university',
+   NULL, 'salary_multiple',
+   NULL, 50000, 1.0,
+   'Basic Life (employer-paid) = 1x annual pay up to a maximum of $50,000. Premium waiver, accelerated death benefit, travel assistance; portable. AD&D not bundled into basic life (separate optional Personal Accident Insurance $50,000-$150,000).',
+   false, true, 6.0, 1000000, 'Optional life 1x-6x base pay up to $1,000,000; family life spouse $5,000-$25,000, child $2,000-$10,000 (employee-paid).',
+   true, true,
+   'https://www.uc.edu/employees/human-resources/benefits/benefits-employee-role/staff.html', 'high', 'seed'),
+
+  ('University of Houston', 'university of houston', 'university',
+   'Securian Financial (Texas ERS GBP)', 'flat',
+   5000, 5000, NULL,
+   'Texas Employees Group Benefits Program (ERS) Basic Term Life = $5,000 + $5,000 AD&D, at no cost to active employees enrolled in a GBP health plan (includes Texas higher-ed). Carrier Securian Financial (Minnesota Life); state pays 100%; EOI never required.',
+   true, true, NULL, NULL, 'Optional Term Life and Dependent Term Life available via ERS.',
+   true, true,
+   'https://www.ers.texas.gov/active-employees/Health-Benefits/Basic-Term-Life-Insurance', 'high', 'seed'),
+
+  ('Texas Tech University', 'texas tech university', 'university',
+   'Securian Financial (Texas ERS GBP)', 'flat',
+   5000, 5000, NULL,
+   'Texas Employees Group Benefits Program (ERS) Basic Term Life = $5,000 + $5,000 AD&D, at no cost to active employees enrolled in a GBP health plan. Carrier Securian Financial (Minnesota Life); state pays 100%; EOI never required. TTU HR confirms GBP participation.',
+   true, true, NULL, NULL, 'Optional Term Life and Dependent Term Life available via ERS.',
+   true, true,
+   'https://www.ers.texas.gov/active-employees/Health-Benefits/Basic-Term-Life-Insurance', 'high', 'seed'),
+
+  ('University of North Texas', 'university of north texas', 'university',
+   'Securian Financial (Texas ERS GBP)', 'flat',
+   5000, 5000, NULL,
+   'Texas Employees Group Benefits Program (ERS) Basic Term Life = $5,000 + $5,000 AD&D, at no cost to active employees enrolled in a GBP health plan (includes Texas higher-ed). Carrier Securian Financial (Minnesota Life); state pays 100%; EOI never required.',
+   true, true, NULL, NULL, 'Optional Term Life and Dependent Term Life available via ERS.',
+   true, true,
+   'https://www.ers.texas.gov/active-employees/Health-Benefits/Basic-Term-Life-Insurance', 'high', 'seed'),
+
+  ('San Diego State University', 'san diego state university', 'university',
+   'The Standard', 'tiered_by_classification',
+   25000, 250000, NULL,
+   'California State University CSU-paid Basic Life & AD&D via The Standard (policy #603267); CSU pays the entire premium. Amount by employee category: Executive (M98) $250,000/$250,000; Management (M80) $100,000/$100,000; Confidential (C99) $50,000/$50,000; Faculty (R03) $50,000/$50,000; Teaching Associates (R11) $50,000 life/$0 AD&D; Academic Professionals (R04) $25,000/$25,000; Public Safety (R08) $50,000/$50,000; CSUEU (R02/05/07/09) $50,000/$50,000; Physicians (R01) $25,000/$25,000. First $50,000 tax-free; portable.',
+   true, true, NULL, NULL, 'Voluntary life via The Standard (policy #101770).',
+   true, true,
+   'https://www.csusb.edu/human-resources/current-employees/benefits/life-insurance', 'high', 'seed'),
+
+  ('University of Nevada Las Vegas', 'university of nevada las vegas', 'university',
+   'Nevada PEBP', 'flat',
+   25000, 25000, NULL,
+   'Nevada Public Employees Benefits Program (PEBP) Basic Life = $25,000 provided at no additional charge with PEBP health enrollment for NSHE employees. Declining PEBP health forfeits the $25,000 benefit. AD&D not stated on this basic benefit.',
+   false, true, NULL, NULL, NULL,
+   NULL, NULL,
+   'https://www.unlv.edu/hr/benefits/new-employee-benefits-orientation', 'high', 'seed'),
+
+  ('Portland State University', 'portland state university', 'university',
+   'Oregon PEBB', 'flat',
+   10000, 10000, NULL,
+   'Oregon Public Employees Benefit Board (PEBB) Basic Life = $10,000, fully PSU-paid, offered and administered through PEBB. AD&D not stated on this basic benefit.',
+   false, true, NULL, 600000, 'Optional employee life in $20,000 increments up to $600,000; dependent life available.',
+   true, true,
+   'https://www.pdx.edu/human-resources/benefits-psu', 'high', 'seed'),
+
+  ('Boise State University', 'boise state university', 'university',
+   'Principal Life Insurance Company', 'salary_multiple',
+   20000, NULL, 1.0,
+   'Basic Life (employer-paid) = 1x annual pay, minimum $20,000, carrier Principal, no cost. AD&D bundled: additional benefit equal to 1x annual pay on accidental death. Includes spouse $10,000 and each dependent child $5,000.',
+   true, true, 3.0, 500000, 'Voluntary term life 1x/2x/3x salary ($20,000-$500,000 max); spouse/child options; NCPERS and AFLAC also offered.',
+   true, true,
+   'https://www.boisestate.edu/hr/benefits/life-insurance/', 'high', 'seed'),
+
+  ('University of New Mexico', 'university of new mexico', 'university',
+   'The Hartford', 'salary_multiple',
+   NULL, 230000, 1.0,
+   'Basic Life = 1x annual earnings, maximum $150,000 or $230,000 depending on Class level 1/2/3 (highest cap reflected). Carrier The Hartford; UNM contributes toward the premium. AD&D provided through The Hartford alongside basic life.',
+   true, true, 5.0, 1850000, 'Supplemental up to 5x salary (max $1,850,000); spouse units $10,000-$100,000; child $10,000 (100% employee-paid).',
+   true, true,
+   'https://hr.unm.edu/benefits/life-insurance', 'high', 'seed'),
+
+  ('Kent State University', 'kent state university', 'university',
+   'Securian Financial', 'salary_multiple',
+   NULL, 225000, 3.0,
+   'Basic term life (employer-paid) = three times base salary up to $225,000, AD&D coverage included. Carrier Securian Financial (Minnesota Life). Amount over $50,000 is imputed income. Travel accident policy adds $100,000 for university business travel.',
+   true, true, NULL, NULL, 'Voluntary Group Term Life and Voluntary AD&D offered.',
+   NULL, NULL,
+   'https://www.kent.edu/people-and-culture/handbook/benefits', 'high', 'seed'),
+
+  ('University of Memphis', 'university of memphis', 'university',
+   'Securian (State of Tennessee)', 'flat',
+   20000, 50000, NULL,
+   'State of Tennessee higher-ed group Basic Term Life & AD&D, provided as part of the state group insurance package (bundled with health). Carrier Securian. Salary-graded: base $20,000 term life / $40,000 AD&D, increasing with salary to a maximum $50,000 term / $100,000 AD&D. State largely funds base coverage; premiums pretax.',
+   true, true, NULL, NULL, 'Optional term life and voluntary AD&D available via the state plan.',
+   NULL, NULL,
+   'https://www.memphis.edu/hr/healthlife.php', 'medium', 'seed'),
+
+  ('Old Dominion University', 'old dominion university', 'university',
+   'Securian Financial (VRS)', 'salary_multiple',
+   NULL, NULL, 2.0,
+   'VRS Basic Group Life: natural death = annual salary rounded to next highest thousand, doubled (2x); accidental death = 4x salary. ODU VRS members enrolled at no cost; employer-paid. Carrier Securian Financial.',
+   true, true, NULL, NULL, 'Optional Group Life via Securian for additional employee/spouse/child coverage.',
+   true, true,
+   'https://www.varetire.org/benefits-and-programs/benefits/life-insurance/basic-group-life-insurance/', 'high', 'seed'),
+
+  ('Virginia Commonwealth University', 'virginia commonwealth university', 'university',
+   'Securian Financial (VRS)', 'salary_multiple',
+   NULL, NULL, 2.0,
+   'VRS Basic Group Life: natural death = annual salary rounded to next highest thousand, doubled (2x); accidental death = 4x salary. Employer covers basic coverage at no cost. Eligible: faculty, University/Academic Professionals, Classified, Postdocs 20+ hrs/week. Carrier Securian Financial.',
+   true, true, 8.0, NULL, 'Optional life 1x-8x salary via Securian; spouse and child options.',
+   true, true,
+   'https://hr.vcu.edu/benefits/all-benefits/life-insurance/', 'high', 'seed'),
+
+  ('University of Louisville', 'university of louisville', 'university',
+   'MetLife', 'salary_multiple',
+   NULL, 200000, 2.0,
+   'Basic Life (employer-paid) = two times annual salary rounded up to nearest $1,000, maximum $200,000. Carrier MetLife. AD&D included at no additional charge. Automatic enrollment; no cost. Eligible: full-time (80%+) or part-time (40-79%) regular.',
+   true, true, NULL, 500000, 'Supplemental $20,000-$500,000 employee; spouse up to $150,000; child $10,000 (employee-paid).',
+   true, true,
+   'https://louisville.edu/about/departments/human-resources/total-rewards/health-benefits/life-insurance', 'high', 'seed')
+ON CONFLICT (employer_name_norm) DO UPDATE SET
+  carrier_name = EXCLUDED.carrier_name, formula_type = EXCLUDED.formula_type,
+  flat_amount_low = EXCLUDED.flat_amount_low, flat_amount_high = EXCLUDED.flat_amount_high,
+  salary_multiple = EXCLUDED.salary_multiple, tier_notes = EXCLUDED.tier_notes,
+  has_add = EXCLUDED.has_add, supplemental_available = EXCLUDED.supplemental_available,
+  supplemental_max_multiple = EXCLUDED.supplemental_max_multiple,
+  supplemental_max_flat = EXCLUDED.supplemental_max_flat,
+  supplemental_notes = EXCLUDED.supplemental_notes,
+  spouse_life_available = EXCLUDED.spouse_life_available,
+  child_life_available = EXCLUDED.child_life_available,
+  source_url = EXCLUDED.source_url, confidence = EXCLUDED.confidence,
+  verified_by = EXCLUDED.verified_by, verified_at = now();
+
+-- Tier child rows for San Diego State University (CSU classification schedule) --
+DELETE FROM public.employer_benefit_tiers t USING public.employer_benefit_facts f
+  WHERE t.fact_id = f.id AND f.employer_name_norm = 'san diego state university';
+INSERT INTO public.employer_benefit_tiers
+  (fact_id, classification_label, match_hint, formula_type, flat_amount, salary_multiple, salary_cap, has_add, add_amount, sort_order, notes)
+SELECT f.id, v.* FROM public.employer_benefit_facts f
+CROSS JOIN (VALUES
+  ('Academic Professional (R04)', 'academic professional|librarian|counselor|coach', 'flat', 25000, NULL::numeric, NULL::integer, true, 25000::integer, 1, 'CSU-paid via The Standard'),
+  ('Physician (R01)', 'physician|doctor|medical', 'flat', 25000, NULL::numeric, NULL::integer, true, 25000::integer, 2, 'CSU-paid via The Standard'),
+  ('Faculty (R03)', 'faculty|professor|lecturer|instructor', 'flat', 50000, NULL::numeric, NULL::integer, true, 50000::integer, 3, 'CSU-paid via The Standard'),
+  ('CSUEU Staff (R02/05/07/09)', 'staff|clerical|technical|support|administrative', 'flat', 50000, NULL::numeric, NULL::integer, true, 50000::integer, 4, 'CSU-paid via The Standard'),
+  ('Public Safety (R08)', 'police|public safety|officer|dispatcher', 'flat', 50000, NULL::numeric, NULL::integer, true, 50000::integer, 5, 'CSU-paid via The Standard'),
+  ('Teaching Associate (R11)', 'teaching associate|graduate assistant', 'flat', 50000, NULL::numeric, NULL::integer, false, NULL::integer, 6, 'CSU-paid life; no AD&D for this unit'),
+  ('Confidential (C99)', 'confidential', 'flat', 50000, NULL::numeric, NULL::integer, true, 50000::integer, 7, 'CSU-paid via The Standard'),
+  ('Management (M80)', 'manager|director|dean|administrator|mpp', 'flat', 100000, NULL::numeric, NULL::integer, true, 100000::integer, 8, 'CSU-paid via The Standard'),
+  ('Executive (M98)', 'executive|president|provost|vice president|chancellor', 'flat', 250000, NULL::numeric, NULL::integer, true, 250000::integer, 9, 'CSU-paid via The Standard')
+) AS v(classification_label, match_hint, formula_type, flat_amount, salary_multiple, salary_cap, has_add, add_amount, sort_order, notes)
+WHERE f.employer_name_norm = 'san diego state university';

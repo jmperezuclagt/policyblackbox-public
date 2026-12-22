@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// Firebase Storage security — every object under a user's folder is private to
+// that signed-in user. Deploy: Firebase Console → Storage → Rules → paste →
+// Publish (or `firebase deploy --only storage`).
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Per-user private area: users/{uid}/... (policy documents live here).
+    // Only the owner can read or write, and only reasonably-sized files.
+    match /users/{userId}/{allPaths=**} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null
+                   && request.auth.uid == userId
+                   && request.resource.size < 25 * 1024 * 1024   // 25 MB cap
+                   && request.resource.contentType.matches('application/pdf|image/.*');
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Everything else is denied by default.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

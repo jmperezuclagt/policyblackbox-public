@@ -1,0 +1,22 @@
+insert into public.employer_benefit_aliases (alias_norm, canonical_norm, note) values
+ ('alphabet','google','parent'),('youtube','google','subsidiary'),('google cloud','google','division'),('waymo','google','Alphabet subsidiary'),
+ ('facebook','meta','former name'),('instagram','meta','brand'),('whatsapp','meta','brand'),('meta platforms','meta','legal name'),('oculus','meta','brand'),
+ ('walt disney','disney','full name'),('the walt disney company','disney','legal name'),('twdc','disney','legal entity TWDC Enterprises'),('espn','disney','subsidiary'),('hulu','disney','subsidiary'),('marvel','disney','subsidiary'),('pixar','disney','subsidiary'),('lucasfilm','disney','subsidiary'),('disneyland','disney','division'),('abc','disney','ABC owned by Disney'),
+ ('aws','amazon','Amazon Web Services'),('amazon web services','amazon','division'),('whole foods','amazon','subsidiary'),('twitch','amazon','subsidiary'),('audible','amazon','subsidiary'),('ring','amazon','subsidiary'),('amazon com services','amazon','DOL legal name'),('zappos','amazon','subsidiary'),
+ ('msft','microsoft','ticker'),('linkedin','microsoft','subsidiary'),('xbox','microsoft','division'),('github','microsoft','subsidiary'),('azure','microsoft','division'),
+ ('sams club','walmart','division'),('wal mart','walmart','spelling'),('walmart inc','walmart','legal name'),
+ ('cvs','cvs health','common name'),('cvs pharmacy','cvs health','division'),('aetna','cvs health','CVS subsidiary'),('caremark','cvs health','division'),('minuteclinic','cvs health','division'),
+ ('kaiser','kaiser permanente','common name'),('kaiser foundation','kaiser permanente','legal'),('kaiser foundation health plan','kaiser permanente','DOL name'),('kp','kaiser permanente','abbrev'),
+ ('jpmorgan','jpmorgan chase','common'),('jp morgan','jpmorgan chase','spelling'),('chase','jpmorgan chase','brand'),('chase bank','jpmorgan chase','brand'),
+ ('wells fargo bank','wells fargo','legal'),('wachovia','wells fargo','merged into'),
+ ('bofa','bank of america','abbrev'),('boa','bank of america','abbrev'),('merrill','bank of america','subsidiary'),('merrill lynch','bank of america','subsidiary'),('bank of america merrill lynch','bank of america','div'),
+ ('xfinity','comcast','brand'),('universal studios','comcast','NBCUniversal'),('universal pictures','comcast','NBCUniversal'),
+ ('international business machines','ibm','legal name'),('red hat','ibm','subsidiary'),
+ ('oracle america','oracle','legal'),('cerner','oracle','Oracle subsidiary'),
+ ('gm','general motors','abbrev'),('chevrolet','general motors','brand'),('chevy','general motors','brand'),('cadillac','general motors','brand'),('buick','general motors','brand'),('gmc','general motors','brand'),
+ ('pepsi','pepsico','brand'),('frito lay','pepsico','division'),('gatorade','pepsico','brand'),('quaker','pepsico','division'),
+ ('starbucks coffee','starbucks','brand'),
+ ('verizon wireless','verizon','division'),('vzw','verizon','abbrev'),('verizon communications','verizon','legal'),
+ ('csu','california state university','system'),('csu la','california state university','campus'),('cal state long beach','california state university','campus'),('cal state fullerton','california state university','campus'),('san diego state','california state university','campus'),('sdsu','california state university','campus'),('san jose state','california state university','campus'),('sjsu','california state university','campus'),('fresno state','california state university','campus'),('cal poly pomona','california state university','campus'),
+ ('county of los angeles','los angeles county','legal'),('lacounty','los angeles county','shorthand')
+on conflict (alias_norm) do update set canonical_norm=excluded.canonical_norm, note=excluded.note;

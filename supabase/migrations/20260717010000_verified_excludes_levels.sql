@@ -1,0 +1,18 @@
+-- Honest 'verified': drop web_v2 (levels.fyi, crowdsourced/unreliable) from the
+-- verified definition in both resolver RPCs. Only web_v1 (a figure actually
+-- sourced off the employer's own benefits material) counts now; web_v2 rows
+-- fall through to the estimate path. Also softens 'Verified from' -> 'Sourced
+-- from' in the basis text. Applied live via management API; captured here so
+-- the repo matches prod.
+
+CREATE OR REPLACE FUNCTION public.resolve_employer_candidates(q text, p_state text DEFAULT NULL::text, p_limit integer DEFAULT 8)
+ RETURNS TABLE(employer_name text, employer_name_norm text, state text, carrier_name text, verified boolean, score real)
+ LANGUAGE sql
+ STABLE
+AS $function$ WITH raw AS (SELECT regexp_replace(lower(q),'[^a-z0-9 ]','','g') r), nq AS (SELECT COALESCE((SELECT a.canonical_norm FROM public.employer_benefit_aliases a, raw WHERE a.alias_norm = raw.r), raw.r) n, raw.r r FROM raw) SELECT m.employer_name, m.employer_name_norm, m.state, m.carrier_name, (m.resolved_source = 'web_v1') AS verified, ((m.employer_name_norm = nq.n)::int*1000 + (m.employer_name_norm LIKE nq.r||'%')::int*400 + (m.employer_name_norm LIKE '%'||nq.r||'%')::int*150 + similarity(m.employer_name_norm, nq.n)*100 + (m.resolved_source = 'web_v1')::int*180 + (m.carrier_name IS NOT NULL)::int*20 + log(10, greatest(coalesce(m.employee_count,0),1))*25 + (nullif(upper(trim(coalesce(p_state,''))),'') IS NOT NULL AND m.state = upper(trim(p_state)))::int*25)::real AS score FROM public.employer_benefit_master m, nq WHERE m.employer_name_norm = nq.n OR m.employer_name_norm LIKE nq.r||'%' OR m.employer_name_norm LIKE '%'||nq.r||'%' OR m.employer_name_norm % nq.n ORDER BY score DESC, length(m.employer_name_norm) ASC LIMIT p_limit; $function$;
+
+CREATE OR REPLACE FUNCTION public.resolve_employer_benefit(q text, p_employees integer DEFAULT NULL::integer, p_state text DEFAULT NULL::text)
+ RETURNS TABLE(employer_name text, matched boolean, resolved_life text, source text, carrier_name text, source_url text, confidence text, basis text, covers_ltd boolean, covers_std boolean, covers_add boolean)
+ LANGUAGE plpgsql
+ STABLE
+AS $function$ DECLARE r public.employer_benefit_master; est public.benefit_estimator; nq text; st text; BEGIN nq := lower(regexp_replace(q,'[^a-zA-Z0-9 ]','','g')); st := nullif(upper(trim(coalesce(p_state,''))),''); nq := COALESCE((SELECT canonical_norm FROM public.employer_benefit_aliases WHERE alias_norm = nq), nq); SELECT * INTO r FROM public.employer_benefit_master m WHERE m.employer_name_norm = nq OR m.employer_name_norm % nq ORDER BY (m.employer_name_norm = nq) DESC, similarity(m.employer_name_norm, nq) DESC, (st IS NOT NULL AND m.state = st) DESC LIMIT 1; IF FOUND AND r.resolved_life IS NOT NULL AND r.resolved_source = 'web_v1' THEN RETURN QUERY SELECT r.employer_name, true, r.resolved_life, r.resolved_source, r.carrier_name, COALESCE(r.v2_source_url, r.v1_source_url), 'high', 'Sourced from '||r.resolved_source||COALESCE(' ('||r.carrier_name||' underwrites)',''), COALESCE(r.covers_ltd,false), COALESCE(r.covers_std,false), COALESCE(r.covers_add,false); RETURN; END IF; SELECT * INTO est FROM public.estimate_benefit(COALESCE(r.sector,'private'), COALESCE(p_employees, r.employee_count)); RETURN QUERY SELECT COALESCE(r.employer_name, q), false, CASE WHEN est.formula_type='salary_multiple' THEN est.salary_multiple||'x salary'||COALESCE(' (cap $'||est.cap||')','')||' (estimated)' ELSE '$'||est.flat_amount||' (estimated)' END, 'estimate', r.carrier_name, 'https://www.bls.gov/ncs/ebs/', 'low', est.basis||COALESCE('; underwriter per DOL Schedule A: '||r.carrier_name,''), COALESCE(r.covers_ltd,false), COALESCE(r.covers_std,false), COALESCE(r.covers_add,false); END; $function$;

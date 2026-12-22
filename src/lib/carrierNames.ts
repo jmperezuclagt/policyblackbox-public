@@ -1,0 +1,90 @@
+// Colloquial carrier display names. Documents extract full legal names
+// ("Metropolitan Life Insurance Company") but nobody calls it that — every
+// display surface should say "MetLife". Fragment matching mirrors CarrierLogo:
+// lowercase fragments, first match wins. Unmatched carriers display as-is.
+
+const DISPLAY_NAMES: [string, string][] = [
+  ["metropolitan life", "MetLife"],
+  ["metlife", "MetLife"],
+  ["met life", "MetLife"],
+  ["brighthouse", "Brighthouse"],
+  ["new york life", "New York Life"],
+  ["nylife", "New York Life"],
+  ["massachusetts mutual", "MassMutual"],
+  ["mass mutual", "MassMutual"],
+  ["massmutual", "MassMutual"],
+  ["northwestern mutual", "Northwestern Mutual"],
+  ["prudential", "Prudential"],
+  ["john hancock", "John Hancock"],
+  ["guardian", "Guardian"],
+  ["transamerica", "Transamerica"],
+  ["lincoln financial", "Lincoln Financial"],
+  ["lincoln national", "Lincoln Financial"],
+  ["lincoln benefit", "Lincoln Financial"],
+  ["principal", "Principal"],
+  ["sun life", "Sun Life"],
+  ["nationwide", "Nationwide"],
+  ["state farm", "State Farm"],
+  ["allstate", "Allstate"],
+  ["pacific life", "Pacific Life"],
+  ["penn mutual", "Penn Mutual"],
+  ["united of omaha", "Mutual of Omaha"],
+  ["mutual of omaha", "Mutual of Omaha"],
+  ["banner life", "Banner Life"],
+  ["legal & general", "Legal & General"],
+  ["legal and general", "Legal & General"],
+  ["protective", "Protective"],
+  ["american general", "Corebridge (AIG)"],
+  ["corebridge", "Corebridge (AIG)"],
+  ["aig", "Corebridge (AIG)"],
+  ["unum", "Unum"],
+  ["globe life", "Globe Life"],
+  ["colonial penn", "Colonial Penn"],
+  ["gerber", "Gerber Life"],
+  ["savings bank life", "SBLI"],
+  ["sbli", "SBLI"],
+  ["minnesota life", "Securian"],
+  ["securian", "Securian"],
+  ["voya", "Voya"],
+  ["genworth", "Genworth"],
+  ["north american company", "North American"],
+  ["north american life", "North American"],
+  ["american national", "American National"],
+  ["anico", "American National"],
+  ["cigna", "Cigna"],
+  ["aetna", "Aetna"],
+  ["equitable", "Equitable"],
+  ["axa", "AXA"],
+  ["national life", "National Life Group"],
+  ["ohio national", "Ohio National"],
+  ["midland national", "Midland National"],
+  ["american equity", "American Equity"],
+  ["primerica", "Primerica"],
+  ["fidelity life", "Fidelity Life"],
+  ["american family life assurance", "Aflac"],
+  ["aflac", "Aflac"],
+  ["american family", "American Family"],
+  ["farmers", "Farmers"],
+  ["usaa", "USAA"],
+  ["teachers insurance", "TIAA"],
+  ["tiaa", "TIAA"],
+  ["hartford", "The Hartford"],
+  ["cuna mutual", "TruStage"],
+  ["cmfg", "TruStage"],
+  ["trustage", "TruStage"],
+  ["assurity", "Assurity"],
+  ["american united", "OneAmerica"],
+  ["oneamerica", "OneAmerica"],
+  ["foresters", "Foresters"],
+  ["royal arcanum", "Royal Arcanum"],
+];
+
+/** The name people actually use — "MetLife", not "Metropolitan Life Insurance Company". */
+export function displayCarrierName(carrier: string): string {
+  if (!carrier) return carrier;
+  const lower = carrier.toLowerCase();
+  for (const [fragment, name] of DISPLAY_NAMES) {
+    if (lower.includes(fragment)) return name;
+  }
+  return carrier;
+}

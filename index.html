@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    
+    <title>Policy Blackbox — Life Insurance Portfolio Manager</title>
+    <meta name="description" content="All your life insurance, in one place. Track work coverage and personal policies, total household protection, and see coverage gaps clearly." />
+    <meta name="author" content="Policy Blackbox" />
+    <meta name="keywords" content="life insurance, insurance portfolio, policy management, insurance tracker, beneficiary, coverage" />
+    <link rel="canonical" href="https://www.policyblackbox.com/" />
+
+    <!-- Favicon / app icon (orange box mark). Versioned to bust the sticky
+         per-URL favicon caches in Chrome/Safari after the rebrand. -->
+    <link rel="icon" type="image/png" href="/favicon.png?v=3" />
+    <link rel="shortcut icon" href="/favicon.ico?v=3" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- iOS Web App Configuration -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Policy Blackbox" />
+    <meta name="format-detection" content="telephone=no" />
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#0a0a0a" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Policy Blackbox — Life Insurance Portfolio Manager" />
+    <meta property="og:description" content="All your life insurance, in one place. Track work coverage and personal policies, total household protection, and see coverage gaps clearly." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://www.policyblackbox.com/og-image-orange.png" />
+    <meta property="og:url" content="https://www.policyblackbox.com/" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Policy Blackbox" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Policy Blackbox — Life Insurance Portfolio Manager" />
+    <meta name="twitter:description" content="All your life insurance, in one place. Track work coverage and personal policies, total household protection, and see coverage gaps clearly." />
+    <meta name="twitter:image" content="https://www.policyblackbox.com/og-image-orange.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.policyblackbox.com/#organization",
+            "name": "Policy Blackbox",
+            "url": "https://www.policyblackbox.com/",
+            "logo": "https://www.policyblackbox.com/favicon.png",
+            "email": "support@policyblackbox.com",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "email": "support@policyblackbox.com",
+              "contactType": "customer support",
+              "url": "https://www.policyblackbox.com/contact"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://www.policyblackbox.com/#app",
+            "name": "Policy Blackbox",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Web, iOS",
+            "url": "https://www.policyblackbox.com/",
+            "description": "Life insurance portfolio manager that organizes work coverage and personal policies, totals household protection, and highlights coverage gaps.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "publisher": { "@id": "https://www.policyblackbox.com/#organization" }
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>All your life insurance, in one place.</h1>
+        <p>
+          Policy Blackbox is a life insurance portfolio manager for households.
+          Track work coverage and personal policies together, see total protection
+          by person, and review gaps before they matter. Start with an employer
+          name, upload policy documents or paystubs, or optionally connect a bank
+          through Plaid to spot premium payments. Policy Blackbox supports policies
+          from major carriers; it does not log into carrier systems.
+        </p>
+        <p>
+          Data is encrypted in transit and at rest. Documents you upload may be
+          processed by Anthropic Claude and supporting infrastructure on Supabase
+          and Google Firebase. Policy Blackbox never sells your information.
+        </p>
+        <p>
+          <a href="/demo">View the demo portfolio</a> ·
+          <a href="/privacy">Privacy Policy</a> ·
+          <a href="/terms">Terms of Service</a> ·
+          <a href="/contact">Contact</a>
+        </p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

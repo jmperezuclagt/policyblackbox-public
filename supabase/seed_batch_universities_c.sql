@@ -1,0 +1,201 @@
+-- Hand-verified seed rows for employer_benefit_facts — Batch: universities C.
+-- Fetched 2026-07-15. Raw source snapshots under
+-- supabase/employer_benefit_research/<slug>/source.md.
+-- Coverage (18 landed): Princeton, University of Chicago, Caltech, Brown,
+-- Dartmouth (tiered), Vanderbilt, Rice, Washington University in St. Louis,
+-- Emory, Georgetown, University of Notre Dame, Carnegie Mellon, USC, NYU,
+-- Boston University, Tufts, Case Western Reserve, Brandeis.
+-- Skipped (no primary-source dollar amount): University of Rochester,
+-- Northeastern University, Wake Forest University.
+INSERT INTO public.employer_benefit_facts
+  (employer_name, employer_name_norm, sector, carrier_name, formula_type,
+   flat_amount_low, flat_amount_high, salary_multiple, tier_notes, has_add,
+   supplemental_available, supplemental_max_multiple, supplemental_max_flat, supplemental_notes,
+   spouse_life_available, child_life_available,
+   source_url, confidence, verified_by)
+VALUES
+  ('Princeton University', 'princeton university', 'university',
+   NULL, 'salary_multiple',
+   NULL, 100000, 1.0,
+   'Basic term life insurance (to age 60) equal to 1x annual base salary, rounded up to the next $1,000, up to a maximum of $100,000, employer-paid and automatic for eligible employees. Coverage over $50,000 generates IRS imputed income. AD&D bundling not confirmed from the fetched content.',
+   false,
+   true, NULL, NULL, 'Supplemental (employee-elected) life insurance available in addition to basic coverage.',
+   NULL, NULL,
+   'https://hr.princeton.edu/thrive/wellness-resources/life-insurance-plans', 'medium', 'seed'),
+
+  ('University of Chicago', 'university of chicago', 'university',
+   'Voya', 'salary_multiple',
+   NULL, 50000, 1.0,
+   'University pays the full cost of Basic Life Insurance equal to 1x salary, to a maximum of $50,000. Automatic enrollment on date of hire / benefits-eligible date. Carrier Voya (group term life certificate). AD&D bundling not confirmed.',
+   false,
+   true, NULL, NULL, 'Benefits-eligible employees may purchase additional (employee-paid) life insurance.',
+   NULL, NULL,
+   'https://intranet.uchicago.edu/human-resources/services/benefits/health-and-wellness-benefits/group-life-insurance', 'medium', 'seed'),
+
+  ('California Institute of Technology', 'california institute of technology', 'university',
+   'Unum', 'flat',
+   50000, 50000, NULL,
+   'Basic life insurance flat $50,000 through Unum, Institute-paid, automatic enrollment with no action required. AD&D is offered as "Life and Personal Accident Insurance" but bundling of the automatic basic benefit not confirmed.',
+   false,
+   true, 5.0, 1000000, 'Supplemental (employee-paid) life 1x-5x annual salary up to $1,000,000.',
+   NULL, NULL,
+   'https://hr.caltech.edu/departments/total-rewards/benefits', 'medium', 'seed'),
+
+  ('Brown University', 'brown university', 'university',
+   'Lincoln Financial Group', 'salary_multiple',
+   NULL, 50000, 1.0,
+   'Basic life insurance equal to 1x annual base salary, rounded up to the next $1,000, maximum $50,000. Brown pays the full cost of basic life AND AD&D; employees automatically enrolled through Lincoln Financial Group. AD&D bundled at the basic amount.',
+   true,
+   true, 6.0, NULL, 'Optional group term life 1x-6x base salary; combined basic + optional may not exceed $1,000,000. Employee pays full cost.',
+   NULL, NULL,
+   'https://hr.brown.edu/benefits-wellness/health-and-wellness/life-insurance-and-accidental-death-and-dismemberment-add', 'medium', 'seed'),
+
+  ('Dartmouth College', 'dartmouth college', 'university',
+   NULL, 'tiered_by_classification',
+   50000, NULL, NULL,
+   'Basic life is tiered by employee classification. Faculty, Exempt and Non-Exempt employees: flat $50,000 at no cost. SEIU employees: 2.5x annual salary at no cost (after one year of eligible employment). Research Associate Bs / Research Fellows must purchase (not automatic). AD&D bundling not confirmed.',
+   false,
+   true, 8.0, 1500000, 'Faculty/Exempt/Non-Exempt may elect group term life up to 8x annual salary, maximum $1,500,000.',
+   NULL, NULL,
+   'https://www.dartmouth.edu/hr/benefits_compensation/benefits/2026_benefits/life.php', 'medium', 'seed'),
+
+  ('Vanderbilt University', 'vanderbilt university', 'university',
+   NULL, 'salary_multiple',
+   NULL, 500000, 1.0,
+   'Basic Life insurance equal to your Annual Base Benefits Rate (ABBR, typically annual salary), up to a maximum of $500,000, employer-paid for fully benefits-eligible employees. AD&D bundling not confirmed.',
+   false,
+   true, NULL, NULL, 'Supplemental life insurance available at employee cost above the basic amount.',
+   NULL, NULL,
+   'https://hr.vanderbilt.edu/benefits/lifeinsurance/', 'medium', 'seed'),
+
+  ('Rice University', 'rice university', 'university',
+   'Unum', 'salary_multiple',
+   NULL, 50000, 1.0,
+   'Rice pays for basic life insurance -- 100% of base salary up to $50,000. Employer-paid; coverage automatically increases/decreases with base salary. Carrier Unum. AD&D not addressed on the basic-life page.',
+   false,
+   true, NULL, NULL, 'Optional (employee-elected) life insurance available.',
+   NULL, NULL,
+   'https://knowledgecafe.rice.edu/basic-life-insurance', 'high', 'seed'),
+
+  ('Washington University in St. Louis', 'washington university in st louis', 'university',
+   NULL, 'salary_multiple',
+   NULL, 1500000, 1.0,
+   'Basic term life insurance of 1x base salary, rounded up to the next $1,000, maximum $1,500,000. Automatic on hire date; premiums paid by WashU (portion over $50,000 taxable as imputed income). Age-reduction schedule at 70/75/80. AD&D bundling not confirmed.',
+   false,
+   NULL, NULL, NULL, NULL,
+   NULL, NULL,
+   'https://hr.wustl.edu/benefits/life/life-insurance/', 'medium', 'seed'),
+
+  ('Emory University', 'emory university', 'university',
+   NULL, 'salary_multiple',
+   10000, 50000, 1.0,
+   'Basic life insurance equal to 1x base annual salary, minimum $10,000 and maximum $50,000 for active employees, provided at no cost by Emory (automatic). AD&D bundling not confirmed.',
+   false,
+   true, NULL, NULL, 'Employees may elect supplemental life insurance beyond the basic benefit.',
+   NULL, NULL,
+   'https://hr.emory.edu/eu/benefits/faculty-staff/life/index.html', 'medium', 'seed'),
+
+  ('Georgetown University', 'georgetown university', 'university',
+   NULL, 'flat',
+   50000, 50000, NULL,
+   'Basic Life Insurance flat $50,000 for eligible faculty and staff, plus an additional up to $50,000 in the event of accidental death or dismemberment (AD&D bundled at $50,000). Georgetown pays the entire cost; enrollment automatic.',
+   true,
+   true, NULL, NULL, 'Supplemental and dependent life insurance available (employee-elected).',
+   NULL, NULL,
+   'https://benefits.georgetown.edu/health/life/basic', 'medium', 'seed'),
+
+  ('University of Notre Dame', 'university of notre dame', 'university',
+   NULL, 'flat',
+   35000, 35000, NULL,
+   'Basic Life Insurance flat $35,000 term life at no cost to employees (employer-paid). AD&D bundling not confirmed.',
+   false,
+   true, NULL, NULL, 'Employees may purchase supplemental life insurance beyond the basic amount.',
+   NULL, NULL,
+   'https://hr.nd.edu/benefits-compensation/other-insurance/', 'medium', 'seed'),
+
+  ('Carnegie Mellon University', 'carnegie mellon university', 'university',
+   NULL, 'salary_multiple',
+   10000, 500000, 1.0,
+   'Basic life insurance equal to 1x base salary, rounded up to the nearest $1,000, maximum $500,000, at no cost. Full-time benefits-eligible: 1x base salary with an AD&D component bundled. Part-time benefits-eligible: greater of 1x base salary or $10,000. flat_amount_low reflects the $10,000 part-time floor; flat_amount_high the $500,000 cap.',
+   true,
+   true, NULL, NULL, 'Optional Life and AD&D insurance available (employee-elected).',
+   NULL, NULL,
+   'https://www.cmu.edu/hr/benefits/health-welfare/life-add/index.html', 'medium', 'seed'),
+
+  ('University of Southern California', 'university of southern california', 'university',
+   NULL, 'flat',
+   50000, 50000, NULL,
+   'USC provides $50,000 in basic life AND accidental death and dismemberment (AD&D) insurance at no cost to benefits-eligible faculty and staff. AD&D bundled at $50,000.',
+   true,
+   NULL, NULL, NULL, NULL,
+   NULL, NULL,
+   'https://employees.usc.edu/benefits-perks/', 'medium', 'seed'),
+
+  ('New York University', 'new york university', 'university',
+   'Prudential', 'flat',
+   50000, 50000, NULL,
+   'At no cost, NYU provides all eligible employees basic life insurance of $50,000, administered by The Prudential Insurance Company of America. AD&D bundling not confirmed.',
+   false,
+   true, 8.0, 1000000, 'Additional coverage up to 8x annual base salary, maximum $1,000,000, available with evidence of insurability.',
+   NULL, NULL,
+   'https://www.nyu.edu/employees/benefit/full-time/administrators-professionals/benefits-guide-2025/insurance-benefits.html', 'medium', 'seed'),
+
+  ('Boston University', 'boston university', 'university',
+   NULL, 'salary_multiple',
+   NULL, 1000000, 1.0,
+   'University automatically provides basic life insurance equal to 1x annual base salary, rounded up to the next $1,000, maximum $1,000,000, paid entirely by the University. AD&D bundling not confirmed.',
+   false,
+   true, NULL, NULL, 'Group Supplemental Life Insurance Plan available (employee-elected, dependents eligible).',
+   NULL, NULL,
+   'https://www.bu.edu/hr/finances/survivor-insurance/basic-group-life-insurance/', 'medium', 'seed'),
+
+  ('Tufts University', 'tufts university', 'university',
+   'Unum', 'salary_multiple',
+   NULL, 1000000, 1.0,
+   'Tufts pays for Basic Life Insurance for all benefits-eligible employees: 1x annual base salary, rounded to the next $1,000, maximum $1,000,000. Carrier Unum; coverage reduces starting at age 70. AD&D bundling not confirmed.',
+   false,
+   NULL, NULL, NULL, NULL,
+   NULL, NULL,
+   'https://access.tufts.edu/life-insurance', 'medium', 'seed'),
+
+  ('Case Western Reserve University', 'case western reserve university', 'university',
+   NULL, 'flat',
+   20000, 20000, NULL,
+   'CWRU provides benefits-eligible faculty and staff $20,000 term life AND AD&D insurance at no cost (premium paid by CWRU). AD&D bundled at $20,000.',
+   true,
+   true, 3.0, 30000, 'Supplemental life may be added as multiples of salary (1x, 1.5x, 2x, 2.5x, 3x) or a $30,000 flat add so total equals $50,000; employee pays for coverage over $20,000.',
+   NULL, NULL,
+   'https://case.edu/hr/benefits/life-insurance', 'medium', 'seed'),
+
+  ('Brandeis University', 'brandeis university', 'university',
+   NULL, 'salary_multiple',
+   30000, 250000, 2.0,
+   'Basic life insurance equal to 2x base salary, minimum $30,000 and maximum $250,000. University pays the entire cost of Basic Life AND AD&D insurance (AD&D bundled). Coverage reduces after age 70; coverage over $50,000 generates imputed income.',
+   true,
+   true, NULL, 200000, 'Additional (employee-elected) term life available in increments of $20,000, $50,000, $100,000, $200,000.',
+   NULL, NULL,
+   'https://www.brandeis.edu/human-resources/employee-benefits/life-disability-insurance/life-insurance.html', 'medium', 'seed')
+ON CONFLICT (employer_name_norm) DO UPDATE SET
+  carrier_name = EXCLUDED.carrier_name, formula_type = EXCLUDED.formula_type,
+  flat_amount_low = EXCLUDED.flat_amount_low, flat_amount_high = EXCLUDED.flat_amount_high,
+  salary_multiple = EXCLUDED.salary_multiple, tier_notes = EXCLUDED.tier_notes,
+  has_add = EXCLUDED.has_add, supplemental_available = EXCLUDED.supplemental_available,
+  supplemental_max_multiple = EXCLUDED.supplemental_max_multiple,
+  supplemental_max_flat = EXCLUDED.supplemental_max_flat,
+  supplemental_notes = EXCLUDED.supplemental_notes,
+  spouse_life_available = EXCLUDED.spouse_life_available,
+  child_life_available = EXCLUDED.child_life_available,
+  source_url = EXCLUDED.source_url, confidence = EXCLUDED.confidence,
+  verified_by = EXCLUDED.verified_by, verified_at = now();
+
+-- Tier child rows for Dartmouth College (tiered_by_classification).
+DELETE FROM public.employer_benefit_tiers t USING public.employer_benefit_facts f
+  WHERE t.fact_id = f.id AND f.employer_name_norm = 'dartmouth college';
+INSERT INTO public.employer_benefit_tiers
+  (fact_id, classification_label, match_hint, formula_type, flat_amount, salary_multiple, salary_cap, has_add, add_amount, sort_order, notes)
+SELECT f.id, v.* FROM public.employer_benefit_facts f
+CROSS JOIN (VALUES
+  ('Faculty / Exempt / Non-Exempt', 'faculty|professor|exempt|non-exempt|staff|administrator', 'flat', 50000, NULL::numeric, NULL::integer, false, NULL::integer, 1, 'Flat $50,000 at no cost.'),
+  ('SEIU', 'seiu|service|custodial|dining|facilities|union|grounds', 'salary_multiple', NULL::integer, 2.5, NULL::integer, false, NULL::integer, 2, '2.5x annual salary at no cost, after one year of eligible employment.')
+) AS v(classification_label, match_hint, formula_type, flat_amount, salary_multiple, salary_cap, has_add, add_amount, sort_order, notes)
+WHERE f.employer_name_norm = 'dartmouth college';
